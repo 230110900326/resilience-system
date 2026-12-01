@@ -62,7 +62,8 @@ async function load() {
   loading.value = true
   try {
     const res = await api.get('/plans/mine')
-    plans.value = res.data || []
+    // /plans/mine 返回分页结构 PageResult{records,...}
+    plans.value = res.data?.records || res.data || []
   } finally {
     loading.value = false
   }

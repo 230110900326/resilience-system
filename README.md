@@ -58,7 +58,38 @@ mysql -u root -p resilience -e "UPDATE sys_user SET password='<输出的哈希>'
 
 登录后请立即在「个人中心」修改密码。其余 4 类管理角色由系统管理员登录后在「用户管理」里创建。
 
-## 模块与阶段标记
+## 线上部署形态（GitHub Pages + Render 免费实例）
+
+> 该形态仅用于**演示访问**：Render 免费实例 15 分钟无访问会休眠，下次打开需约 1 分钟冷启动；
+> 数据库为容器内 H2 文件库，实例重启后数据清空（每次启动自动重建 schema/seed）。
+> 毕业设计正式环境仍用上面的本地/服务器 MySQL 流程。
+
+| 部分 | 位置 | 说明 |
+|---|---|---|
+| 前端 | GitHub Pages `https://230110900326.github.io/resilience-system/` | 仓库 Settings → Pages，选 `gh-pages` 分支 |
+| 后端 | Render Web Service（Docker） | 用 `backend/Dockerfile`，`SPRING_PROFILES_ACTIVE=cloud` |
+
+### 后端部署到 Render（一次性）
+
+1. 登录 https://dashboard.render.com （可用 GitHub 账号直接登录）→ New → Web Service
+2. 连接本仓库 → Runtime 选 **Docker**，Docker Root Directory 填 `backend`
+3. Environment Variables：
+   - `SPRING_PROFILES_ACTIVE` = `cloud`
+   - `JWT_SECRET` = 任意 ≥32 字节随机串
+   - `ADMIN_INITIAL_PASSWORD` = 初始管理员密码（引导写入后可删除此变量）
+4. 部署成功后得到形如 `https://xxx.onrender.com` 的后端地址，`GET /api/health` 返回 200 即正常
+
+### 前端发布到 GitHub Pages（后端地址变化时重发）
+
+```bash
+cd frontend
+VITE_API_BASE=https://<你的render后端>/api npm run build -- --base=/resilience-system/
+# 将 dist 发布到 gh-pages 分支（见 scripts/publish-pages.mjs）
+```
+
+仓库根目录提供了 `scripts/publish-pages.mjs` 自动完成「构建 + 推送 gh-pages 分支」。
+
+
 
 | 模块 | 状态 |
 |---|---|

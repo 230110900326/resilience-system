@@ -37,7 +37,8 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  // BASE_URL 由 Vite 注入：本地 dev 为 /，GitHub Pages 构建时为 /resilience-system/
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes
 })
 

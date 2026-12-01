@@ -37,7 +37,7 @@ public class AdminContentController {
 
     /** 任务列表/搜索/分页 ?keyword=&category=&status=&page=&size= */
     @GetMapping("/tasks")
-    @PreAuthorize("hasAnyRole('CONTENT_ADMIN','PSY_TEACHER')")
+    @PreAuthorize("hasAnyRole('CONTENT_ADMIN','PSY_TEACHER','SYS_ADMIN')")
     public Result<PageResult<TrainingTask>> tasks(@RequestParam(required = false) String keyword,
                                                   @RequestParam(required = false) String category,
                                                   @RequestParam(required = false) String status,
@@ -104,7 +104,7 @@ public class AdminContentController {
 
     /** 知识列表/搜索/分页 ?keyword=&category=&status=&page=&size= */
     @GetMapping("/knowledge")
-    @PreAuthorize("hasAnyRole('CONTENT_ADMIN','PSY_TEACHER')")
+    @PreAuthorize("hasAnyRole('CONTENT_ADMIN','PSY_TEACHER','SYS_ADMIN')")
     public Result<PageResult<KnowledgeItem>> knowledge(@RequestParam(required = false) String keyword,
                                                        @RequestParam(required = false) String category,
                                                        @RequestParam(required = false) String status,

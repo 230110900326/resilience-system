@@ -1,7 +1,9 @@
 import axios from 'axios'
 import { ElMessage } from '../utils/element'
 
-const api = axios.create({ baseURL: '/api', timeout: 15000 })
+// API 基地址：本地 dev 走 Vite 代理 /api；GitHub Pages 构建时通过
+// VITE_API_BASE 指向云后端（如 https://xxx.onrender.com/api）
+const api = axios.create({ baseURL: import.meta.env.VITE_API_BASE || '/api', timeout: 15000 })
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
